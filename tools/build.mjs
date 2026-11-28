@@ -381,13 +381,13 @@ function steps() {
 </ol>`;
 }
 
-function pageHero({ eyebrow = "", h1, lead, image, actions = true, selected = "", variant = "" }) {
+function pageHero({ eyebrow = "", h1, lead, sub = "", image, actions = true, selected = "", variant = "" }) {
   return `<section class="hero${image ? "" : " hero--text"}${variant ? ` hero--${variant}` : ""}">
 <div class="wrap grid-12 hero__grid">
 <div class="hero__text">
 ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}
 <h1>${h1}</h1>
-<p class="lead">${lead}</p>
+<p class="lead">${lead}</p>${sub ? `\n<p>${sub}</p>` : ""}
 ${actions ? `<div class="actions">${btn("/contact.html#quote", "Request a quote", { variant: "accent", placement: "hero" })}${callBtn("hero")}</div>` : ""}
 </div>
 ${image ? `<figure class="hero__media">${image}</figure>` : ""}
@@ -735,19 +735,24 @@ const CITY_PAGES = {
     note: "Not sure which service you need? Describe what you are seeing and we will point you to the right next step.",
   },
   aurora: {
-    title: "Sprinkler Repair & Installation in Aurora, CO | J&M Irrigation",
+    title: "Irrigation Installation & Repair in Aurora, CO | J&M Irrigation",
     description: "Sprinkler repair, installation, blowouts, spring start-ups and sod in Aurora, CO. Request a quote or call or text 303-549-0712.",
     eyebrow: "Aurora, Colorado",
-    h1: "Sprinkler Repair &amp; Installation in Aurora, CO",
-    lead: "J&amp;M repairs, installs and winterizes sprinkler systems and lays new sod for Aurora homeowners.",
+    h1: "Irrigation Installation &amp; Repair in Aurora, CO",
+    lead: "J&amp;M handles sprinkler installation in Aurora, from new systems for new landscapes to full replacements of old or failing systems, and irrigation repair in Aurora for leaks, broken heads, valves, wiring and controllers. We also winterize systems in the fall, start them up in the spring and lay new sod. You get the price before any work begins.",
     note: "Tell us what your property needs and we will confirm the next step and the price before any work.",
+    install: {
+      heading: "New irrigation install in Aurora",
+      copy: "Planning a new irrigation install in Aurora? J&amp;M's irrigation installation starts with a walkthrough and a zone plan laid out for sun, shade and slopes, then trenching, pipe, valves and sprinkler heads, controller setup and a test of every zone before we leave.",
+      list: ["New systems for new landscapes and new builds", "Full replacements of old or failing systems", "New sod installed with the system"],
+    },
   },
   "commerce-city": {
-    title: "Sprinkler & Sod Installation in Commerce City, CO | J&M Irrigation",
-    description: "New sprinkler systems and sod, repairs and seasonal service in Commerce City, CO. Request a quote or call or text 303-549-0712.",
+    title: "Sprinkler Repair in Commerce City, CO | J&M Irrigation",
+    description: "Sprinkler repair in Commerce City, CO, plus new sprinkler systems, sod and seasonal service. Request a quote or call or text 303-549-0712.",
     eyebrow: "Commerce City, Colorado",
-    h1: "Sprinkler &amp; Sod Installation in Commerce City, CO",
-    lead: "Starting from bare dirt? J&amp;M can install the sprinkler system and lay the sod as one project, or take care of a single repair.",
+    h1: "Sprinkler Repair in Commerce City, CO",
+    lead: "Need sprinkler repair in Commerce City? J&amp;M finds the cause of leaks, broken heads, dry spots or a zone that will not run, gives you the price before any repair and runs the zone again before leaving. Starting from bare dirt instead? J&amp;M can install the sprinkler system and lay the sod as one project.",
     note: "Planning both a system and sod? Mention it in your request so we can quote them together.",
   },
   thornton: {
@@ -767,13 +772,23 @@ const CITY_PAGES = {
     note: "Tell us whether you need a new system, a repair or seasonal service, and we will confirm the next step.",
   },
   "castle-rock": {
-    title: "Sprinkler System Installation in Castle Rock, CO | J&M Irrigation",
+    title: "Sprinkler Blowout & Repair in Castle Rock, CO | J&M Irrigation",
     description: "New irrigation systems for Castle Rock and Douglas County properties, from sloped lots to acreage, plus repairs, blowouts and sod. Call or text 303-549-0712.",
     eyebrow: "Castle Rock · Douglas County, Colorado",
-    h1: "Sprinkler System Installation in Castle Rock, CO",
-    lead: "New irrigation systems for Castle Rock homes, larger lots and acreage. Sloped ground needs zones planned so the top of the yard does not dry out while the bottom stays soggy, and J&amp;M plans every zone around the land.",
+    h1: "Sprinkler Blowout &amp; Repair in Castle Rock, CO",
+    lead: "J&amp;M does each sprinkler blowout Castle Rock homeowners book with compressed air, zone by zone, before freezing weather. Every sprinkler repair Castle Rock customers request starts with finding the real cause, and you get the price before any repair.",
+    sub: "New irrigation systems for Castle Rock homes, larger lots and acreage. Sloped ground needs zones planned so the top of the yard does not dry out while the bottom stays soggy, and J&amp;M plans every zone around the land.",
     note: "Planning a new system? Share the location and the rough size of the property in your request so we can plan the walkthrough.",
     cta: "Plan a new system in Castle Rock",
+    faqTitle: "Blowouts and repairs in Castle Rock",
+    faqs: [
+      ["Who do I call for a sprinkler blowout near me in Castle Rock?", "Call or text J&amp;M in English or Spanish, or send the form on this page. J&amp;M blows out sprinkler systems in Castle Rock."],
+      ["When should I book a sprinkler blowout in Castle Rock?", "Before freezing weather arrives. Most Front Range homeowners book in October, and spots fill quickly once cold weather is in the forecast. Weather varies, so there is no date that is guaranteed to be safe."],
+      ["What does sprinkler winterization include?", "J&amp;M shuts off the water to the system, clears each zone with compressed air, drains the backflow device and sets your controller to off for the winter."],
+      ["Why winterize a sprinkler system?", "Water left in sprinkler lines expands when it freezes. A single cold night can crack pipes, valves and backflow devices, and one hard freeze can cause repairs that cost much more than a blowout."],
+      ["What sprinkler repairs does J&M do in Castle Rock?", "Sprinkler heads, leaking pipes and fittings, valves, wiring and controllers, and coverage problems. J&amp;M also repairs systems installed by other companies."],
+      ["How does a repair visit work?", "We check the system to find what is causing the problem, show you what we found and give you the price before any repair. We do only the work you approve, then run the repaired zones before we leave."],
+    ],
   },
   larkspur: {
     title: "Irrigation Services for Larkspur, CO Properties | J&M Irrigation",
@@ -784,11 +799,23 @@ const CITY_PAGES = {
     note: "Have a larger property? Tell us about the project so we can confirm whether it is a fit.",
   },
   "colorado-springs": {
-    title: "Irrigation System Installation in Colorado Springs, CO | J&M Irrigation",
+    title: "Irrigation Installation & Repair in Colorado Springs, CO | J&M Irrigation",
     description: "J&M installs new irrigation and sprinkler systems for larger projects in Colorado Springs, plus sod and jobs with several repairs at once. Tell us about your project.",
     eyebrow: "Colorado Springs, Colorado · New installations",
-    h1: "Irrigation System Installation for Larger Projects in Colorado Springs, CO",
-    lead: "In Colorado Springs, J&amp;M focuses on larger projects: new irrigation systems for new landscapes, larger lots and acreage, sod installation and jobs with several repairs at once. Tell us about the property and we will let you know if it is a fit.",
+    h1: "Irrigation Installation &amp; Repair in Colorado Springs, CO",
+    lead: "J&amp;M's irrigation installation Colorado Springs work covers new systems for new landscapes, larger lots and acreage, often with sod installed at the same time. J&amp;M also takes on irrigation repair Colorado Springs jobs where a system needs several repairs at once; single-head repairs and seasonal visits are not offered here. Tell us about the property and we will let you know if it is a fit.",
+    install: {
+      heading: "New irrigation install for larger Colorado Springs projects",
+      copy: "A new irrigation install on a larger property starts with a walkthrough and a zone plan laid out for sun, shade and slopes. J&amp;M's irrigation installation then covers trenching, pipe, valves and sprinkler heads, controller setup and a test of every zone before we leave.",
+      list: ["New systems for new landscapes and new builds", "Larger lots and acreage", "Full replacements of old or failing systems", "New sod installed with the system"],
+    },
+    faqTitle: "Repairs and seasonal service in Colorado Springs",
+    faqs: [
+      ["Does J&M do irrigation repair in Colorado Springs?", "Yes, for larger repair jobs where a system needs several repairs at once. Single-head repairs are not offered in Colorado Springs. J&amp;M checks the system, shows you what it found and gives you the price before any repair."],
+      ["Can you repair a system another company installed?", "Yes. J&amp;M repairs systems installed by other companies, as part of a larger repair job in Colorado Springs."],
+      ["Do you do sprinkler blowouts or spring start-ups in Colorado Springs?", "Not as single seasonal visits. In Colorado Springs, J&amp;M focuses on new installations, sod and larger repair jobs. Describe the property and the work you have in mind, and we will confirm whether it is a fit."],
+      ["What installation projects does J&M take on in Colorado Springs?", "New irrigation systems for new landscapes, larger lots and acreage, full replacements of old or failing systems, and sod installed with the system."],
+    ],
     note: "Routine single repairs and seasonal visits are not offered in Colorado Springs. Describe the property, the location and the work you have in mind, and we will confirm whether the project is a fit before scheduling.",
     services: [
       { ...svc("install"), rowSummary: "New sprinkler systems for larger projects, planned around the property." },
@@ -804,7 +831,26 @@ for (const c of CITIES) {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Service Areas", path: "/service-areas.html" }, { name: c.name, path: c.path }];
   const projectNote = featured ? featured.cityRef(c.key) : "";
   const others = CITIES.filter((o) => o.key !== c.key);
-  const body = `${pageHero({ eyebrow: cp.eyebrow, h1: cp.h1, lead: cp.lead, image: "" })}
+  // Optional installation section and FAQ (keyword pages); cities without them render as before.
+  const installSection = cp.install ? `
+
+<section class="section" aria-labelledby="city-install">
+<div class="wrap">
+<h2 id="city-install">${cp.install.heading}</h2>
+<p class="intro">${cp.install.copy}</p>
+<ul class="ticks">${cp.install.list.map((x) => `<li>${x}</li>`).join("")}</ul>
+<ul class="link-list"><li><a href="${svc("install").path}">More about sprinkler installation ${ARROW}</a></li></ul>
+</div>
+</section>` : "";
+  const faqSection = cp.faqs ? `
+
+<section class="section" aria-labelledby="faq-title">
+<div class="wrap grid-12 faq-wrap">
+<h2 id="faq-title">${cp.faqTitle}</h2>
+${faqList(cp.faqs)}
+</div>
+</section>` : "";
+  const body = `${pageHero({ eyebrow: cp.eyebrow, h1: cp.h1, lead: cp.lead, sub: cp.sub, image: "" })}
 
 <section class="section" aria-labelledby="city-services">
 <div class="wrap">
@@ -812,7 +858,7 @@ for (const c of CITIES) {
 ${serviceCards(cp.services || SERVICES, { cityName: c.name })}
 <p class="note">${cp.note}</p>
 </div>
-</section>
+</section>${installSection}
 
 ${projectNote}
 
@@ -821,7 +867,7 @@ ${projectNote}
 <div class="people__intro"><h2 id="how-title">How to get started</h2><p>Call or text <a href="${TEL}" data-phone-link data-placement="body"><span data-phone-text>${esc(PHONE)}</span></a> in English or Spanish, or send the form below.</p></div>
 <div class="people__steps">${steps()}</div>
 </div>
-</section>
+</section>${faqSection}
 
 ${quoteBlock({ heading: cp.cta ? `${cp.cta}.` : `Request a quote in ${esc(c.name)}.`, cityName: c.name, copy: c.key === "colorado-springs" ? "Share the project type and its rough size. We will confirm whether the project is a fit." : undefined })}
 
@@ -831,7 +877,7 @@ ${quoteBlock({ heading: cp.cta ? `${cp.cta}.` : `Request a quote in ${esc(c.name
 <ul class="area-links area-links--inline">${others.map((o) => `<li><a href="${o.path}">${esc(o.label)}</a></li>`).join("")}</ul>
 </div>
 </section>`;
-  pages.push({ file: c.path.slice(1), path: c.path, type: "city", crumbs, navCurrent: "/service-areas.html", title: cp.title, description: cp.description, body });
+  pages.push({ file: c.path.slice(1), path: c.path, type: "city", crumbs, navCurrent: "/service-areas.html", title: cp.title, description: cp.description, faqs: cp.faqs, body });
 }
 
 /* Services hub */
