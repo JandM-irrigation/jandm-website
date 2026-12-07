@@ -309,13 +309,26 @@ function schemaFor(page) {
       areaServed: [...CITIES.filter((c) => c.key !== "colorado-springs" || page.service.springs).map((c) => ({ "@type": "City", name: `${c.name}, CO` })), { "@type": "AdministrativeArea", name: "Douglas County, CO" }],
     });
   }
+  if (page.citySchema) {
+    graph.push({
+      "@type": "Service",
+      name: page.citySchema.name,
+      serviceType: page.citySchema.serviceType,
+      description: page.citySchema.description,
+      url: abs(page.path),
+      provider: { "@id": BUSINESS_ID },
+      areaServed: page.citySchema.areaServed,
+    });
+  }
   if (page.faqs && page.faqs.length) {
     graph.push({
       "@type": "FAQPage",
       mainEntity: page.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })),
     });
   }
-  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+  /* JSON-LD is not HTML-decoded, so source strings written as HTML entities must be output as plain characters. */
+  const plain = (key, v) => (typeof v === "string" ? v.replace(/&amp;/g, "&") : v);
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, plain).replace(/</g, "\\u003c");
 }
 
 const ANALYTICS = `<script>
@@ -781,6 +794,12 @@ const CITY_PAGES = {
     lead: "New irrigation systems for Castle Rock homes, larger lots and acreage. Sloped ground needs zones planned so the top of the yard does not dry out while the bottom stays soggy, and J&amp;M plans every zone around the land.",
     note: "Planning a new system? Share the location and the rough size of the property in your request so we can plan the walkthrough.",
     cta: "Plan a new system in Castle Rock",
+    schema: {
+      name: "Sprinkler System Installation in Castle Rock, CO",
+      serviceType: "Sprinkler system installation",
+      description: "New irrigation systems for Castle Rock homes, larger lots and acreage.",
+      areaServed: [{ "@type": "City", name: "Castle Rock, CO" }, { "@type": "AdministrativeArea", name: "Douglas County, CO" }],
+    },
   },
   larkspur: {
     title: "Irrigation Services for Larkspur, CO Properties | J&M Irrigation",
@@ -803,6 +822,12 @@ const CITY_PAGES = {
       { ...svc("repair"), rowName: "Larger repair jobs", rowSummary: "Systems that need several repairs at once. Single-head repairs are not offered here." },
     ],
     cta: "Discuss your project",
+    schema: {
+      name: "Irrigation System Installation for Larger Projects in Colorado Springs, CO",
+      serviceType: "Irrigation system installation",
+      description: "New irrigation systems for new landscapes, larger lots and acreage in Colorado Springs.",
+      areaServed: [{ "@type": "City", name: "Colorado Springs, CO" }],
+    },
   },
 };
 
@@ -838,7 +863,7 @@ ${quoteBlock({ heading: cp.cta ? `${cp.cta}.` : `Request a quote in ${esc(c.name
 <ul class="area-links area-links--inline">${others.map((o) => `<li><a href="${o.path}">${esc(o.label)}</a></li>`).join("")}</ul>
 </div>
 </section>`;
-  pages.push({ file: c.path.slice(1), path: c.path, type: "city", crumbs, navCurrent: "/service-areas.html", title: cp.title, description: cp.description, body });
+  pages.push({ file: c.path.slice(1), path: c.path, type: "city", crumbs, navCurrent: "/service-areas.html", title: cp.title, description: cp.description, citySchema: cp.schema, body });
 }
 
 /* Services hub */
@@ -867,7 +892,7 @@ ${quoteBlock()}`,
 pages.push({
   file: "service-areas.html", path: "/service-areas.html", type: "info",
   crumbs: [{ name: "Home", path: "/" }, { name: "Service Areas", path: "/service-areas.html" }],
-  title: "Service Areas: Castle Rock, Douglas County, Colorado Springs & Denver | J&M Irrigation",
+  title: "Service Areas: Castle Rock, Colorado Springs | J&M",
   description: "J&M installs new irrigation systems in Castle Rock, Douglas County and Colorado Springs, and serves Denver, Aurora, Thornton and Commerce City.",
   body: `${pageHero({ h1: "Sprinkler installation across Douglas County, Colorado Springs and Denver", lead: "New installations are J&amp;M's focus in Castle Rock and across Douglas County, including Parker and Larkspur, and in Colorado Springs. J&amp;M is based in Denver and also serves Denver, including Green Valley Ranch, Aurora, Thornton and Commerce City. Do not see your city? Call and ask.", image: "" })}
 <section class="section" aria-labelledby="areas-title">
