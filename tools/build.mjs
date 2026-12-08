@@ -863,7 +863,8 @@ ${quoteBlock({ heading: cp.cta ? `${cp.cta}.` : `Request a quote in ${esc(c.name
 <ul class="area-links area-links--inline">${others.map((o) => `<li><a href="${o.path}">${esc(o.label)}</a></li>`).join("")}</ul>
 </div>
 </section>`;
-  pages.push({ file: c.path.slice(1), path: c.path, type: "city", crumbs, navCurrent: "/service-areas.html", title: cp.title, description: cp.description, citySchema: cp.schema, body });
+  const citySchema = cp.schema || { name: cp.h1, serviceType: "Sprinkler and irrigation services", description: cp.lead, areaServed: [{ "@type": "City", name: `${c.name}, CO` }] };
+  pages.push({ file: c.path.slice(1), path: c.path, type: "city", crumbs, navCurrent: "/service-areas.html", title: cp.title, description: cp.description, citySchema, body });
 }
 
 /* Services hub */
@@ -910,7 +911,7 @@ pages.push({
   file: "about.html", path: "/about.html", type: "info",
   crumbs: [{ name: "Home", path: "/" }, { name: "About", path: "/about.html" }],
   title: "About J&M Irrigation Services | Denver, CO",
-  description: `Family-owned${SHOW_FACTS ? ", with 20+ years of experience" : ""}. Juan started J&M so homeowners never pay twice for the same job.`,
+  description: `Family-owned irrigation company based in Denver${SHOW_FACTS ? ", with 20+ years of experience" : ""}. Juan started J&M so homeowners never pay twice for the same job. Hablamos español.`,
   ogImage: WORK.pines.src,
   body: `${pageHero({ h1: "Built on doing it right the first time", lead: "A family-owned company with a simple promise: do the job right, so customers only pay once.", image: workImg("pines", { eager: true, cls: "hero__img" }) })}
 <section class="section" aria-labelledby="story-title">
