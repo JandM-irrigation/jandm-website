@@ -9,6 +9,11 @@ const old='A blowout clears the water out with compressed air.';
 const next='A blowout clears water from the lines with compressed air.';
 const src='<p class="intro">'+old+'</p>';
 test('bounded paragraph',()=>checkCopy(f,src,src.replace(old,next)));
+test('existing JSON-LD keys survive generated metadata updates',()=>{
+  const ld='<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","description":"'+old+'"}</script>';
+  checkCopy(f,ld,ld.replace(old,next));
+  assert.throws(()=>checkCopy(f,ld,ld.replace(old,'Email us at example@example.com')));
+});
 test('character budget is cumulative across rendered lines',()=>{
   const html=(c,n)=>['<title>'+c.repeat(500)+'</title>','<p class="intro">'+c.repeat(500)+'</p>','<meta name="description" content="'+c.repeat(n)+'">'].join('\n');
   checkCopy(f,html('a',500),html('b',500));

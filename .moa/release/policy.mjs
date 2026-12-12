@@ -31,7 +31,8 @@ export function checkCopy(file,before,after) {
       changed+=Math.max(line.length,other.length)-start-end;
       assert.ok(changed<=1500,'per-page character limit');
       assert.deepEqual(facts(line),facts(next[i]),'business data');
-      assert.doesNotMatch(next[i],/[$@]/);
+      // Structured data contains existing @context and @type keys.
+      assert.doesNotMatch(next[i].slice(start,other.length-end),/[$@]/);
       // The separate rebuild must reproduce every byte from the restricted source edit.
       const prefix=/^(?:<title>|<meta (?:name="description"|property="og:(?:description|title)") content="|<p class="intro">|<script type="application\/ld\+json">)/;
       assert.ok(line.match(prefix)?.[0] && line.match(prefix)[0]===next[i].match(prefix)?.[0],'unexpected page structure');
