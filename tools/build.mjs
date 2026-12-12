@@ -792,7 +792,7 @@ const CITY_PAGES = {
     eyebrow: "Castle Rock · Douglas County, Colorado",
     h1: "Sprinkler System Installation in Castle Rock, CO",
     lead: "New irrigation systems for Castle Rock homes, larger lots and acreage. Sloped ground needs zones planned so the top of the yard does not dry out while the bottom stays soggy, and J&amp;M plans every zone around the land.",
-    note: "Planning a new system? Share the location and the rough size of the property in your request so we can plan the walkthrough.",
+    note: "Requesting sprinkler repair? Tell us what you noticed, such as a leak, a broken head or a zone that will not run. For a new system, share your location and rough lot size so we can plan the walkthrough.",
     cta: "Plan a new system in Castle Rock",
     schema: {
       name: "Sprinkler System Installation in Castle Rock, CO",
@@ -811,17 +811,17 @@ const CITY_PAGES = {
   },
   "colorado-springs": {
     title: "Irrigation System Installation in Colorado Springs, CO | J&M Irrigation",
-    description: "J&M installs new irrigation and sprinkler systems for larger projects in Colorado Springs, plus sod and jobs with several repairs at once. Tell us about your project.",
+    description: "Request an irrigation installation quote in Colorado Springs. J&M designs and installs sprinkler systems for new landscapes, large lots and acreage.",
     eyebrow: "Colorado Springs, Colorado · New installations",
     h1: "Irrigation System Installation for Larger Projects in Colorado Springs, CO",
-    lead: "In Colorado Springs, J&amp;M focuses on larger projects: new irrigation systems for new landscapes, larger lots and acreage, sod installation and jobs with several repairs at once. Tell us about the property and we will let you know if it is a fit.",
+    lead: "J&amp;M designs and installs complete sprinkler systems for new landscapes, large lots and acreage in Colorado Springs. We plan sprinkler zones around slopes, sun exposure and what you are planting, then test each zone before handoff.",
     note: "Routine single repairs and seasonal visits are not offered in Colorado Springs. Describe the property, the location and the work you have in mind, and we will confirm whether the project is a fit before scheduling.",
     services: [
       { ...svc("install"), rowSummary: "New sprinkler systems for larger projects, planned around the property." },
       { ...svc("sod"), rowSummary: "Sod installation as part of a larger project, with irrigation set up for the new lawn." },
       { ...svc("repair"), rowName: "Larger repair jobs", rowSummary: "Systems that need several repairs at once. Single-head repairs are not offered here." },
     ],
-    cta: "Discuss your project",
+    cta: "Request an irrigation installation quote",
     schema: {
       name: "Irrigation System Installation for Larger Projects in Colorado Springs, CO",
       serviceType: "Irrigation system installation",
@@ -855,7 +855,7 @@ ${projectNote}
 </div>
 </section>
 
-${quoteBlock({ heading: cp.cta ? `${cp.cta}.` : `Request a quote in ${esc(c.name)}.`, cityName: c.name, copy: c.key === "colorado-springs" ? "Share the project type and its rough size. We will confirm whether the project is a fit." : undefined })}
+${quoteBlock({ heading: cp.cta ? `${cp.cta}.` : `Request a quote in ${esc(c.name)}.`, cityName: c.name, copy: c.key === "colorado-springs" ? "Tell us where the property is, its approximate size and whether you need a new system, a replacement or sod as part of the project. We will confirm whether the work is a fit." : undefined })}
 
 <section class="section" aria-labelledby="nearby-title">
 <div class="wrap">
