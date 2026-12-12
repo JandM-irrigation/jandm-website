@@ -604,10 +604,11 @@ const SERVICE_PAGES = [
   {
     key: "blowouts", file: "sprinkler-blowouts.html", photo: "freeze", gallery: ["repair", "heads", "zones"],
     title: "Sprinkler Blowouts & Winterization in Denver, CO | J&M Irrigation",
-    description: "Clear the water from your sprinkler system before freezing weather. J&M blowouts across Denver and the Front Range. Call or text 303-549-0712.",
+    description: "Clear the water from your sprinkler system before freezing weather. J&M blowouts in Denver, Castle Rock and across the Front Range. Call or text 303-549-0712.",
     h1: "Sprinkler Blowouts &amp; Winterization in Denver, CO",
     lead: "Protect your sprinkler system from cracked pipes and costly spring repairs.",
     intro: "Water left in sprinkler lines expands when it freezes. On the Front Range, a single cold night can crack pipes, valves and backflow devices. A blowout clears the water out with compressed air.",
+    introNote: `In Castle Rock, J&amp;M provides the same seasonal winterization, using compressed air to clear water from your sprinkler system before freezing conditions. See <a href="${city("castle-rock").path}">sprinkler services in Castle Rock</a>.`,
     listTitle: "What affects the price",
     list: ["How many zones your system has", "How easy the shutoff and backflow device are to reach", "Anything that needs fixing before the system can be cleared"],
     scopeTitle: "When to book",
@@ -704,7 +705,7 @@ for (const sp of SERVICE_PAGES) {
 <div class="wrap grid-12 split">
 <div class="split__main">
 <h2 id="about-service" class="visually-hidden">About this service</h2>
-<p class="intro">${sp.intro}</p>
+<p class="intro">${sp.intro}</p>${sp.introNote ? `\n<p>${sp.introNote}</p>` : ""}
 <h3>${sp.listTitle}</h3>
 <ul class="ticks">${sp.list.map((x) => `<li>${x}</li>`).join("")}</ul>
 </div>
