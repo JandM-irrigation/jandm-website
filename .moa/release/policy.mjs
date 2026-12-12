@@ -14,7 +14,7 @@ export function checkCopy(file,before,after) {
   assert.ok(file===generator || page.test(file),'owner-controlled path');
   const old=before.split('\n'),next=after.split('\n');
   assert.equal(old.length,next.length,'line structure');
-  let count=0;
+  let count=0, changed=0;
   old.forEach((line,i)=>{
     if(line===next[i])return;
     count++;
@@ -24,6 +24,12 @@ export function checkCopy(file,before,after) {
       safe(a[3]);safe(b[3]);
       assert.deepEqual(facts(a[3]),facts(b[3]),'business data');
     } else {
+      let start=0,end=0;
+      const other=next[i],shorter=Math.min(line.length,other.length);
+      while(start<shorter&&line[start]===other[start])start++;
+      while(start+end<shorter&&line.at(-1-end)===other.at(-1-end))end++;
+      changed+=Math.max(line.length,other.length)-start-end;
+      assert.ok(changed<=1500,'per-page character limit');
       assert.deepEqual(facts(line),facts(next[i]),'business data');
       assert.doesNotMatch(next[i],/[$@]/);
       // The separate rebuild must reproduce every byte from the restricted source edit.

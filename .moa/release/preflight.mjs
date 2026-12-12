@@ -14,6 +14,9 @@ export function rulesOK(rules,details) {
       assert.equal(r.ruleset_id,29342168);
       assert.equal(detail.name,'main-release-gate');
       assert.equal(detail.source,repo);
+      // Empty bypass list inspected by the repository owner at this exact revision.
+      // Refuse edited rules even when the name and ID remain the same.
+      assert.equal(Date.parse(detail.updated_at),Date.parse('2026-12-12T03:14:19.751Z'),'re-audit the owner-only bypass list after any ruleset edit');
     } else assert.deepEqual(detail.bypass_actors,[]);
     types.add(r.type);
     if(r.type==='required_status_checks' && r.parameters.strict_required_status_checks_policy===true){

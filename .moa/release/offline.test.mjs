@@ -9,6 +9,11 @@ const old='A blowout clears the water out with compressed air.';
 const next='A blowout clears water from the lines with compressed air.';
 const src='<p class="intro">'+old+'</p>';
 test('bounded paragraph',()=>checkCopy(f,src,src.replace(old,next)));
+test('character budget is cumulative across rendered lines',()=>{
+  const html=(c,n)=>['<title>'+c.repeat(500)+'</title>','<p class="intro">'+c.repeat(500)+'</p>','<meta name="description" content="'+c.repeat(n)+'">'].join('\n');
+  checkCopy(f,html('a',500),html('b',500));
+  assert.throws(()=>checkCopy(f,html('a',501),html('b',501)),/character limit/);
+});
 const desc='Clear the water from your sprinkler system before freezing weather.';
 const change='Clear water from your sprinkler system before freezing weather.';
 for(const begin of ['<meta name="description" content="','<meta property="og:description" content="','    description: "']){

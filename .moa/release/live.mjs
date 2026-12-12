@@ -56,7 +56,7 @@ async function verify() {
     checkRedirect(response.status,response.headers.get('location'),query);
   }
   assert.equal((await get('/moa-verification-missing-page')).response.status,404);
-  for(const path of ['/tools/build.mjs','/netlify/functions/reviews.mjs','/.moa/release/preflight.py']){
+  for(const path of ['/tools/build.mjs','/netlify/functions/reviews.mjs','/.moa/release/preflight.mjs','/.moa/auto-release.json','/.github/workflows/auto-release.yml']){
     assert.ok([403,404].includes((await get(path)).response.status),'public build internals: '+path);
   }
 }
