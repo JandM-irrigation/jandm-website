@@ -1,0 +1,83 @@
+name: SA-13 J&M routine release
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+permissions: {}
+concurrency:
+  group: jm-routine-release-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'JandM-irrigation/jandm-website' && !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.labels.*.name, 'moa-auto-release')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          fetch-depth: 0
+          persist-credentials: false
+      - working-directory: head
+        run: |
+          node ../base/.moa/release/policy.mjs "$BASE" "$HEAD"
+          bash ../base/.moa/release/build.sh "$HEAD"
+  merge:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+      statuses: read
+      issues: read
+      actions: write
+    env:
+      REPO: ${{ github.repository }}
+      BASE: ${{ github.event.pull_request.base.sha }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+      AUTHOR_ID: ${{ github.event.pull_request.user.id }}
+      NUMBER: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Validate registered verification and recheck current gates before normal SHA-bound merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node .moa/release/attestation_check.mjs .moa/auto-release.json "$HEAD" "$AUTHOR_ID"
+          for attempt in {1..30}; do
+            state=$(gh api "repos/$REPO/pulls/$NUMBER" --jq '.mergeable_state')
+            if [[ "$state" == clean ]]; then break; fi
+            sleep 10
+          done
+          node .moa/release/preflight.mjs
+          node .moa/release/attestation_check.mjs .moa/auto-release.json "$HEAD" "$AUTHOR_ID"
+          result=$(gh api --method PUT "repos/$REPO/pulls/$NUMBER/merge" -f sha="$HEAD" -f merge_method=merge)
+          merged=$(jq -er 'select(.merged == true) | .sha | select(test("^[0-9a-f]{40}$"))' <<< "$result")
+          gh workflow run deploy.yml --repo "$REPO" --ref main -f sha="$merged"
+  alert:
+    needs: merge
+    if: always() && needs.merge.result == 'failure'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "[Release failed] hosted merge or verification dispatch" --body "Inspect Actions run $GITHUB_RUN_ID before resuming."

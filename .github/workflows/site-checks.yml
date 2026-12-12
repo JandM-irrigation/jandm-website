@@ -1,0 +1,26 @@
+name: Root public build
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  build:
+    name: build-and-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          fetch-depth: 0
+          persist-credentials: false
+      - working-directory: head
+        run: |
+          bash .moa/release/build.sh "$HEAD"
+          node --test .moa/release/*.test.mjs
