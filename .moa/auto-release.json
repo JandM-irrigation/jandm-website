@@ -1,0 +1,14 @@
+{
+  "authors": [
+    "moa-claude-code"
+  ],
+  "authorIds": [
+    345622507
+  ],
+  "attestors": [334695146],
+  "label": "moa-auto-release",
+  "classes": [
+    "content"
+  ],
+  "note": "J&M Netlify. Routine existing-page titles, descriptions and intro copy only. See .moa/release/policy.mjs and independent verification."
+}

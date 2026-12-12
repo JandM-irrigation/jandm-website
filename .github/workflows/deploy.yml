@@ -1,0 +1,37 @@
+name: J&M production verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Exact merged commit
+        required: true
+permissions: {}
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'JandM-irrigation/jandm-website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - env:
+          WANT: ${{ inputs.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$WANT"
+          node .moa/release/live.mjs --verify
+  alert:
+    needs: verify
+    if: always() && needs.verify.result == 'failure'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "[Release failed] Netlify production verification" --body "Inspect Actions run $GITHUB_RUN_ID. Owner investigation required."

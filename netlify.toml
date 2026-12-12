@@ -1,7 +1,21 @@
 [build]
   publish = "."
 
-# Production has no build step: the committed HTML is published as is.
+[context.production]
+  command = "node tools/build.mjs && git diff --exit-code HEAD -- && node tools/check-site.mjs"
+
+[[redirects]]
+  from = "/.moa/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.github/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 # Deploy previews and branch deploys are stamped noindex (meta tag and X-Robots-Tag header) so a
 # hosted preview cannot be indexed. See tools/mark-noindex.mjs.
 [context.deploy-preview]
